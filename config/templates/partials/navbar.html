@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">FolioOne</a>
+    
+    <ul class="navbar-nav ms-auto">
+      {% for item in nav_items %}
+        <li class="nav-item {% if item.has_children %}dropdown{% endif %}">
+          <a class="nav-link {% if request.resolver_match.url_name == item.url_name %}active{% endif %}" 
+             href="{{ item.get_url }}"
+             {% if item.has_children %}data-bs-toggle="dropdown"{% endif %}>
+             {{ item.label }}
+          </a>
+          
+          {% if item.has_children %}
+            <ul class="dropdown-menu">
+              {% for child in item.children.all %}
+                {% if child.is_active %}
+                  <li><a class="dropdown-item" href="{{ child.get_url }}">{{ child.label }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>

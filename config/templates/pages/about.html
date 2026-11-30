@@ -1,0 +1,399 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About - FolioOne{% endblock %}
+{% block body_class %}about-page{% endblock %}
+
+{% block content %}
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <p>Get to know the person behind the code. I am driven by a passion for clean architecture, thoughtful design, and continuous learning.</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Intro + Photo -->
+        <div class="row align-items-center justify-content-between gy-5 mb-5">
+          <div class="col-lg-7" data-aos="fade-right" data-aos-delay="150">
+            <div class="intro-content">
+              <span class="eyebrow">Hello there</span>
+              <h2 class="headline">Hi, I'm Phillip - a dedicated software developer crafting efficient and scalable digital solutions</h2>
+              <p class="lead">
+                I am a computer scientist with a deep interest in backend architecture and intuitive user interfaces. I enjoy taking complex problems and breaking them down into simple, elegant code. 
+              </p>
+              <p>
+                My journey in tech has taught me that the best software is built when technical precision meets creative thinking. Whether I am working on a web application or a mobile platform, I focus on writing code that is not only functional but maintainable and secure. I am constantly exploring new technologies to stay at the forefront of the industry.
+              </p>
+
+              <div class="cta-group">
+                <!-- Link to portfolio page -->
+                <a href="{% url 'portfolio' %}" class="btn-ghost">
+                  View My Work <i class="bi bi-arrow-up-right"></i>
+                </a>
+                <a href="#" class="link-underline">
+                  Download Resume <i class="bi bi-download"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="250">
+            <figure class="profile-figure text-center text-lg-end">
+              <img src="{% static 'img/profile/profile-square-11.webp' %}" alt="Portrait of Phillip" class="img-fluid profile-photo">
+            </figure>
+          </div>
+        </div>
+        <!-- End Intro + Photo -->
+
+        <!-- Skills Grid -->
+        <div class="mb-5">
+          <div class="row g-4">
+            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="120">
+              <div class="skill-item">
+                <i class="bi bi-layout-text-window"></i>
+                <h3>UI/UX</h3>
+                <p>Designing clean, user-centric interfaces that are easy to navigate.</p>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="180">
+              <div class="skill-item">
+                <i class="bi bi-code-slash"></i>
+                <h3>Backend</h3>
+                <p>Building robust server-side logic and secure API endpoints.</p>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="240">
+              <div class="skill-item">
+                <i class="bi bi-phone"></i>
+                <h3>Mobile-first</h3>
+                <p>Ensuring flawless performance across all screen sizes.</p>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+              <div class="skill-item">
+                <i class="bi bi-camera"></i>
+                <h3>Photography</h3>
+                <p>Capturing moments and exploring composition outside of code.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Skills Grid -->
+
+        <!-- Journey Timeline -->
+        <div class="mb-5">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="120">
+              <article class="timeline-item">
+                <span class="dot"></span>
+                <time>2018</time>
+                <h4>Started University</h4>
+                <p>Began my journey into computer science, focusing on algorithms and data structures.</p>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="180">
+              <article class="timeline-item">
+                <span class="dot"></span>
+                <time>2020</time>
+                <h4>First Freelance Project</h4>
+                <p>Built my first full-stack application for a local business, sparking my love for web development.</p>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
+              <article class="timeline-item">
+                <span class="dot"></span>
+                <time>2022</time>
+                <h4>Joined a Startup</h4>
+                <p>Worked in a fast-paced environment, building scalable backend systems and learning Agile methodologies.</p>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+              <article class="timeline-item">
+                <span class="dot"></span>
+                <time>2024</time>
+                <h4>Lead Developer</h4>
+                <p>Taking on leadership roles, mentoring junior developers, and architecting complex software solutions.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <!-- End Journey Timeline -->
+
+        <!-- Quote -->
+        <blockquote class="personal-quote text-center mb-5" data-aos="fade-down" data-aos-delay="200">
+          <p>"Building clean and meaningful experiences through thoughtful code and quiet design."</p>
+        </blockquote>
+        <!-- End Quote -->
+
+        <!-- Fun Facts -->
+        <div class="row g-3 justify-content-center">
+          <div class="col-6 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="120">
+            <div class="fact-pill">
+              <i class="bi bi-magic"></i>
+              <span>Minimalism</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="160">
+            <div class="fact-pill">
+              <i class="bi bi-headphones"></i>
+              <span>Lo-fi Beats</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="200">
+            <div class="fact-pill">
+              <i class="bi bi-geo-alt"></i>
+              <span>City Walks</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="240">
+            <div class="fact-pill">
+              <i class="bi bi-brush"></i>
+              <span>Sketching</span>
+            </div>
+          </div>
+        </div>
+        <!-- End Fun Facts -->
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Skills</h2>
+        <p>My technical proficiency spans across frontend and backend technologies, allowing me to build complete, end-to-end solutions.</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row g-4 skills-animation">
+
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="skill-box">
+              <h3>HTML & CSS</h3>
+              <p>Creating responsive and accessible layouts with modern frameworks.</p>
+              <span class="text-end d-block">90%</span>
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="skill-box">
+              <h3>JavaScript & Python</h3>
+              <p>Writing clean, scalable code for dynamic web applications.</p>
+              <span class="text-end d-block">85%</span>
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="skill-box">
+              <h3>Django & Databases</h3>
+              <p>Building secure backends and designing efficient database schemas.</p>
+              <span class="text-end d-block">88%</span>
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+            <div class="skill-box">
+              <h3>UI/UX Design</h3>
+              <p>Designing intuitive interfaces with a focus on user experience.</p>
+              <span class="text-end d-block">75%</span>
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Skills Section -->
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats section dark-background">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center">
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="avatars d-flex align-items-center">
+              <img src="{% static 'img/person/person-m-2.webp' %}" alt="Avatar 1" class="rounded-circle" loading="lazy">
+              <img src="{% static 'img/person/person-m-3.webp' %}" alt="Avatar 2" class="rounded-circle" loading="lazy">
+              <img src="{% static 'img/person/person-f-5.webp' %}" alt="Avatar 3" class="rounded-circle" loading="lazy">
+              <img src="{% static 'img/person/person-m-5.webp' %}" alt="Avatar 4" class="rounded-circle" loading="lazy">
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="row counters">
+              <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <h2><span data-purecounter-start="0" data-purecounter-end="30" data-purecounter-duration="1" class="purecounter"></span>+</h2>
+                <p>Projects Completed</p>
+              </div>
+
+              <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                <h2><span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>+</h2>
+                <p>Happy Clients</p>
+              </div>
+
+              <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                <h2><span data-purecounter-start="0" data-purecounter-end="5000" data-purecounter-duration="1" class="purecounter"></span>+</h2>
+                <p>Hours of Coding</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Stats Section -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Testimonials</h2>
+        <p>Here is what some of my past clients and collaborators have to say about working with me.</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        <span>Phillip delivered our web application ahead of schedule and exceeded our expectations. His attention to detail and ability to translate our complex requirements into a clean UI was impressive.</span>
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>David Mark</h3>
+                      <h4>Startup Founder</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src="{% static 'img/person/person-m-9.webp' %}" class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        <span>Working with Phillip was a breeze. He is highly communicative, understands backend architecture deeply, and writes code that is easy for the rest of the team to maintain.</span>
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>Sarah Jenkins</h3>
+                      <h4>Product Manager</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src="{% static 'img/person/person-f-5.webp' %}" class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        <span>Phillip helped us optimize our database and fix critical performance issues. His problem-solving skills are top-notch, and he always explains technical concepts in a way that makes sense.</span>
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>Michael Chen</h3>
+                      <h4>CTO</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src="{% static 'img/person/person-f-12.webp' %}" class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        <span>As a junior developer, I learned so much from Phillip. He is a natural mentor who encourages best practices and is always willing to help debug and review code.</span>
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>Emma Davis</h3>
+                      <h4>Software Engineer</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src="{% static 'img/person/person-m-12.webp' %}" class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section><!-- /Testimonials Section -->
+{% endblock %}

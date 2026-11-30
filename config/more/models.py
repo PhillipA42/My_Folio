@@ -35,6 +35,7 @@ class Interest(models.Model):
     name = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     icon = models.CharField(max_length=50, blank=True)
+    order = models.PositiveIntegerField(default=0) 
 
     class Meta:
         ordering = ['order']

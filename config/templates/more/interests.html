@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Interests - FolioOne{% endblock %}
+{% block body_class %}interests-page{% endblock %}
+
+{% block content %}
+<section id="interests" class="section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Interests</h2>
+    <p>What I do when I'm not coding.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4 justify-content-center">
+      {% for interest in interests %}
+      <div class="col-md-4 col-lg-3 text-center" data-aos="zoom-in">
+        <div class="p-4 bg-light rounded shadow-sm">
+          <i class="{{ interest.icon|default:'bi bi-heart' }} fs-1 text-primary mb-3 d-block"></i>
+          <h4>{{ interest.name }}</h4>
+          <p class="small text-muted">{{ interest.description }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No interests added yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

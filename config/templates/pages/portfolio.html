@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Portfolio - FolioOne{% endblock %}
+{% block body_class %}portfolio-page{% endblock %}
+
+{% block content %}
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Portfolio</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="200">
+            <li data-filter="*" class="filter-active">All</li>
+            <li data-filter=".filter-strategy">Strategy</li>
+            <li data-filter=".filter-finance">Finance</li>
+            <li data-filter=".filter-operations">Operations</li>
+            <li data-filter=".filter-technology">Technology</li>
+          </ul><!-- End Portfolio Filters -->
+
+          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
+            
+            <!-- DJANGO DATABASE LOOP -->
+            {% for project in projects %}
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-technology">
+              <div class="portfolio-card">
+                <div class="portfolio-img">
+                  <!-- Check if project has an uploaded image, otherwise use a placeholder -->
+                  {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}" class="img-fluid">
+                  {% else %}
+                    <img src="{% static 'img/portfolio/portfolio-1.webp' %}" alt="{{ project.title }}" class="img-fluid">
+                  {% endif %}
+                  
+                  <div class="portfolio-overlay">
+                    <a href="{% if project.image %}{{ project.image.url }}{% else %}{% static 'img/portfolio/portfolio-1.webp' %}{% endif %}" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
+                    <!-- Links to a project detail page if you add one later, currently defaults to '#' -->
+                    <a href="{{ project.live_url|default:'#' }}" class="portfolio-details-link" target="_blank"><i class="bi bi-link"></i></a>
+                  </div>
+                </div>
+                <div class="portfolio-info">
+                  <h4>{{ project.title }}</h4>
+                  <p>{{ project.description|truncatechars:50 }}</p>
+                  <div class="portfolio-tags">
+                    <!-- Assuming you pass tech_stack as a JSON list in Django -->
+                    {% for tech in project.tech_stack %}
+                      <span>{{ tech }}</span>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+              <p>No projects added yet. Go to the Django Admin to add some!</p>
+            </div>
+            {% endfor %}
+            <!-- END DJANGO DATABASE LOOP -->
+
+          </div><!-- End Portfolio Items Container -->
+
+        </div>
+
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
+          <a href="{% url 'portfolio' %}" class="btn btn-primary">View All Case Studies</a>
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Section -->
+{% endblock %}

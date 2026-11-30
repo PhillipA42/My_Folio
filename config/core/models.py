@@ -16,6 +16,18 @@ class NavItem(models.Model):
     def __str__(self):
         return self.label
 
+
+    @property
+    def get_url(self):
+        if self.external_url:
+            return self.external_url
+        if self.url_name:
+            try:
+                return reverse(self.url_name)
+            except:
+                return '#'
+        return '#'
+
     @property
     def has_children(self):
-        return self.children.filter(is_active=True).exiats()
+        return self.children.filter(is_active=True).exists()

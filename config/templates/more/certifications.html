@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Certifications - FolioOne{% endblock %}
+{% block body_class %}certifications-page{% endblock %}
+
+{% block content %}
+<section id="certifications" class="section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Certifications</h2>
+    <p>My professional credentials and verified skills.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+      {% for cert in certifications %}
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <div class="card h-100 p-4 shadow-sm border-0">
+          <h4 class="mb-2">{{ cert.name }}</h4>
+          <h6 class="text-muted mb-3">{{ cert.issuer }}</h6>
+          <p class="mb-4">Obtained: {{ cert.date_obtained|date:"F Y" }}</p>
+          {% if cert.credential_url %}
+            <a href="{{ cert.credential_url }}" target="_blank" class="btn btn-outline-primary mt-auto">View Credential</a>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No certifications added yet. Add them in the Django admin!</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

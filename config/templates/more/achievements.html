@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Achievements - FolioOne{% endblock %}
+{% block body_class %}achievements-page{% endblock %}
+
+{% block content %}
+<section id="achievements" class="section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Achievements</h2>
+    <p>Milestones and awards I'm proud of.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+      {% for achievement in achievements %}
+      <div class="col-md-12" data-aos="fade-up">
+        <div class="card p-4 shadow-sm border-0 border-start border-4 border-primary">
+          <h4>{{ achievement.title }}</h4>
+          <p class="text-muted small mb-2">{{ achievement.date|date:"F Y" }}</p>
+          <p>{{ achievement.description }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No achievements added yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

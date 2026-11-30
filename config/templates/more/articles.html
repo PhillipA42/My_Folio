@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Articles & Blogs - FolioOne{% endblock %}
+{% block body_class %}articles-page{% endblock %}
+
+{% block content %}
+<section id="articles" class="section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Articles & Blogs</h2>
+    <p>Thoughts on design, development, and technology.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+      {% for article in articles %}
+      <div class="col-md-6" data-aos="fade-up">
+        <div class="card h-100 p-4 shadow-sm border-0">
+          <h4 class="mb-2">{{ article.title }}</h4>
+          <p class="text-muted small">Published: {{ article.published_at|date:"M d, Y" }}</p>
+          <p class="mb-4">{{ article.body|truncatewords:25 }}</p>
+          <a href="#" class="btn btn-outline-primary mt-auto">Read More</a>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No articles published yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
